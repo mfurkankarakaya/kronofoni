@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr" data-tema="acik" data-donem="ana">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kronofoni · Bütünsel Müzik Tarihi Atlası</title>
+<meta name="description" content="Tarih öncesinden bugüne müzik tarihi: iktidar, para, bilim ve sanatla birlikte anlatılan, çevrimdışı çalışan Türkçe bir okuma atlası.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23263238'/%3E%3Cg stroke='%23e9e4d4' stroke-width='1.2'%3E%3Cpath d='M4 9h24M4 13h24M4 17h24M4 21h24'/%3E%3C/g%3E%3Cpath d='M9 15h5v5H9zM18 9h5v5h-5z' fill='%23e8b04a'/%3E%3C/svg%3E">
+<script>
+/* Tema ve yazı boyu, sayfa çizilmeden önce uygulanır; böylece açılışta renk sıçraması olmaz. */
+try{var t=localStorage.getItem('kronofoni-tema');
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';
+document.documentElement.dataset.tema=t;
+document.documentElement.dataset.boy=localStorage.getItem('kronofoni-boy')||'orta';}catch(e){}
+</script>
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik" data-atla>İçeriğe geç</a>
+<div class="ilerleme" aria-hidden="true"><i id="ilerleme"></i></div>
+
+<header class="ust">
+  <button class="dugme ikon agac-dugme" id="agacDugme" aria-expanded="true" aria-controls="agac" title="İçindekileri aç/kapat">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h14"/></svg><span class="gizli">İçindekiler</span>
+  </button>
+  <a class="marka" href="#/">Kronofoni</a>
+  <div class="arama" id="arama" role="search">
+    <label class="gizli" for="aramaKutu">Atlasta ara</label>
+    <input id="aramaKutu" type="search" placeholder="Kişi, dönem, kavram ara" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <button class="dugme arama-kapat" id="aramaKapat">Kapat</button>
+    <div class="arama-panel" id="aramaPanel" hidden>
+      <div class="arama-suz" id="aramaSuz" role="group" aria-label="Sonuç türü"></div>
+      <div class="arama-sonuc" id="aramaSonuc" aria-live="polite"></div>
+    </div>
+  </div>
+  <nav class="ust-bag" aria-label="Başvuru sayfaları">
+    <a href="#/zaman">Zaman çizelgesi</a><a href="#/kisiler">Kişiler</a><a href="#/sozluk">Sözlük</a>
+  </nav>
+  <button class="dugme ikon" id="boyDugme" title="Yazı boyunu değiştir"><span class="boy-harf" aria-hidden="true">Aa</span><span class="gizli">Yazı boyunu değiştir</span></button>
+  <button class="dugme ikon" id="temaDugme" title="Açık/koyu tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" class="dolu"/></svg><span class="gizli">Açık/koyu tema</span></button>
+</header>
+
+<nav class="serit" id="serit" aria-label="Üst zaman çizelgesi"></nav>
+
+<div class="govde">
+  <nav class="agac" id="agac" aria-label="Kronolojik içindekiler"></nav>
+  <div class="perde" id="perde" hidden></div>
+  <main id="icerik" tabindex="-1"></main>
+</div>
+
+<nav class="alt-cubuk" aria-label="Hızlı gezinme">
+  <button id="altMenu">İçindekiler</button>
+  <button id="altAra">Ara</button>
+  <a id="altOnce" href="#/">Önceki</a>
+  <a id="altSonra" href="#/">Sonraki</a>
+</nav>
+
+<div class="balon" id="balon" role="dialog" aria-label="Sözlük" hidden></div>
+<noscript><p style="padding:2rem">Kronofoni’nin çalışması için tarayıcıda JavaScript açık olmalı.</p></noscript>
+
+<script src="js/cekirdek.js"></script>
+<script src="veri/01-antik-cag.js"></script>
+<script src="veri/02-orta-cag.js"></script>
+<script src="veri/03-ronesans.js"></script>
+<script src="veri/04-barok.js"></script>
+<script src="veri/05-klasik.js"></script>
+<script src="veri/06-romantik.js"></script>
+<script src="veri/07-modernizm.js"></script>
+<script src="veri/08-cagdas.js"></script>
+<script src="veri/09-dogu-anadolu-turk.js"></script>
+<script src="veri/zaman.js"></script>
+<script src="veri/sozluk.js"></script>
+<script src="veri/kaynaklar.js"></script>
+<script src="js/bicim.js"></script>
+<script src="js/ses.js"></script>
+<script src="js/motif.js"></script>
+<script src="js/semalar.js"></script>
+<script src="js/arama.js"></script>
+<script src="js/uygulama.js"></script>
+</body>
+</html>
